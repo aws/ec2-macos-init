@@ -16,6 +16,11 @@
 	</dict>
 	<key>Label</key>
 	<string>com.amazon.ec2.macos-init</string>
+	<!-- Interactive gives ec2-macos-init and the user data it runs the same CPU and
+	     I/O priority as apps. With the default (Standard), launchd throttles them
+	     like background work, and user data runs at priority 20 instead of 31. -->
+	<key>ProcessType</key>
+	<string>Interactive</string>
 	<key>ProgramArguments</key>
 	<array>
 		<string>/usr/local/libexec/ec2-macos-init</string>
